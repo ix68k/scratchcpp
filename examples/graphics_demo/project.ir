@@ -1,0 +1,44 @@
+global:
+    volume: 100
+    sounds:
+    variables:
+    lists:
+    costumes:
+        costume("Backdrop", "ff3f2e0196df3c7d286c4c13e441b003.svg", 240, 180, 1)
+    costume: 0
+    layer: 0
+    code:
+Sprite1:
+    volume: 100
+    x: 0
+    y: 0
+    dir: 90
+    size: 100
+    visible: true
+    sounds:
+    variables:
+    lists:
+    costumes:
+        costume("Sprite", "2e5f23343872a143ddda6d03e8f9a168.svg", 20, 20, 1)
+    costume: 0
+    layer: 1
+    draggable: false
+    rottype: 3
+    code:
+        whenFlag
+        penClear()
+        goToXY(0, 0)
+        penSetColor("#e34b4b")
+        penSetSize(6)
+        penDown()
+        repeat(4):
+            move(100)
+            turnRight(90)
+        penUp()
+        penSetColor("#4b79e3")
+        penSetSize(4)
+        penDown()
+        move(60)
+        turnRight(90)
+        move(60)
+        penUp()

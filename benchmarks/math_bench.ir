@@ -1,0 +1,64 @@
+# math_bench -- a small, headless-friendly Scratch math benchmark.
+#
+# The timed part runs inside a "run without screen refresh" custom block, so it
+# is the same code path on Scratch, TurboWarp and scratchcpp:
+#
+#     acc = ((acc + i) * 1.000001) mod 1000003
+#
+# The result goes to global variables and is also SAYed, so it can be read from
+# Scratch's variable monitors, TurboWarp, Scratch's SAY bubble, or:
+#
+#     scratchcpp-project --say --dump
+
+global:
+    volume: 100
+    sounds:
+    variables:
+        iterations
+        checksum
+        t0
+        t1
+        elapsed_ms
+        ops_per_sec
+        result
+    lists:
+    costumes:
+    costume: 0
+    layer: 0
+    code:
+Bench:
+    volume: 100
+    x: 0
+    y: 0
+    dir: 90
+    size: 100
+    visible: true
+    sounds:
+    variables:
+        i
+        acc
+    lists:
+    costumes:
+    costume: 0
+    layer: 1
+    draggable: false
+    rottype: 3
+    code:
+        whenFlag
+        setVar(iterations, 100000)
+        call(bench)
+        setVar(iterations, 5000000)
+        setVar(t0, daysSince2000())
+        call(bench)
+        setVar(t1, daysSince2000())
+        setVar(elapsed_ms, mul(sub(t1, t0), 86400000))
+        setVar(ops_per_sec, div(iterations, div(elapsed_ms, 1000)))
+        setVar(result, join("mathbench ", join(iterations, join(" iters | ", join(elapsed_ms, join(" ms | ", join(ops_per_sec, join(" iter/s | checksum ", checksum))))))))
+        say(result)
+        defineWarp(bench)
+        setVar(i, 0)
+        setVar(acc, 0)
+        repeat(iterations):
+            addVar(i, 1)
+            setVar(acc, mod(mul(add(acc, i), 1.000001), 1000003))
+        setVar(checksum, acc)

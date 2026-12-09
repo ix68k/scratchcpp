@@ -1,0 +1,63 @@
+# example.ir -- a Scratch project written by hand as text.
+#
+# Build it:   ./scratchcpp tosb3 example.ir example.sb3
+# Then open example.sb3 in TurboWarp (or Scratch) and click the green flag.
+#
+# What it does: sums the squares of 1..10 with a custom block, stores each
+# square in a list, picks a message with if/else, then broadcasts "done",
+# which makes the sprite say the message.
+
+global:
+    volume: 100
+    sounds:
+    variables:
+        total
+        i
+        message
+        root
+        first
+    lists:
+        squares
+    costumes:
+        "backdrop1.svg"
+    costume: 0
+    layer: 0
+    code:
+
+Sprite1:
+    x: 0
+    y: 0
+    dir: 90
+    sounds:
+    variables:
+    lists:
+    costumes:
+        "costume1.svg"
+    costume: 0
+    layer: 1
+    draggable: false
+    rottype: 3
+    code:
+        whenFlag
+        setVar(total, 0)
+        setVar(i, 0)
+        listClear(squares)
+        repeat(10):
+            addVar(i, 1)
+            call(add_square__s, i)
+        ifElse(gt(total, 300)):
+            setVar(message, join("big: ", total))
+        else:
+            setVar(message, join("small: ", total))
+        setVar(root, sqrt(total))
+        setVar(first, letterOf(1, "scratch"))
+        goToXY(add(10, 20), -5)
+        broadcast("done")
+
+        # custom block: "add square %s"  (the name encodes the text, __s = one argument)
+        define(add_square__s, $n)
+        addVar(total, mul($n, $n))
+        listAdd(squares, mul($n, $n))
+
+        whenBroadcast("done")
+        say(message)
