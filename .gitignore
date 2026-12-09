@@ -1,0 +1,51 @@
+# Build artifacts
+/bin/
+/build/
+/*.o
+/*.obj
+/*.a
+/*.so
+/*.dylib
+/*.exe
+/gmon.out
+*.log
+
+# Generated single-file programs at the repository root
+/*.cpp
+/*.hpp
+
+# Root-level binaries produced from those programs
+/cppbench
+/cppdos
+/cpplinux
+/cpp-mc3d
+/cpprays
+/game
+/minecraft
+/ninjacpp
+/rays
+
+# Large converted project folders and Scratch projects kept outside the repo
+/dos/
+/linuxfol/
+/mc3d/
+/mcproj/
+/ninja/
+/rays/
+/*.sb3
+/*.zip
+
+# Editor / OS files
+CMakeLists.txt.user
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+__pycache__/
+*.pyc
+
+# Temporary build/test output
+/tmp/
+tests/tmp/
